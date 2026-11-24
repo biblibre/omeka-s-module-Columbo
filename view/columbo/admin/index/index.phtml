@@ -29,12 +29,12 @@ $labels = [
     <?php foreach ($sections as $section):
         $isActive = $section === $activeSection; ?>
     <a role="tab"
-        id="columbo-tab-<?= $section ?>"
+        id="columbo-tab-<?= $this->escapeHtmlAttr($section) ?>"
         href="<?= $this->escapeHtmlAttr($this->url('admin/columbo/tab', ['section' => $section])) ?>"
-        aria-controls="columbo-panel-<?= $section ?>"
+        aria-controls="columbo-panel-<?= $this->escapeHtmlAttr($section) ?>"
         aria-selected="<?= $isActive ? 'true' : 'false' ?>"
         tabindex="<?= $isActive ? '0' : '-1' ?>"
-        data-section="<?= $section ?>"
+        data-section="<?= $this->escapeHtmlAttr($section) ?>"
         data-content-url="<?= $this->escapeHtmlAttr($this->url('admin/columbo/content', ['section' => $section])) ?>"
     ><?= $this->escapeHtml($labels[$section]) ?></a>
     <?php endforeach; ?>
@@ -42,9 +42,9 @@ $labels = [
 
 <?php foreach ($sections as $section): ?>
 <div class="columbo-panel"
-    id="columbo-panel-<?= $section ?>"
+    id="columbo-panel-<?= $this->escapeHtmlAttr($section) ?>"
     role="tabpanel"
-    aria-labelledby="columbo-tab-<?= $section ?>"
+    aria-labelledby="columbo-tab-<?= $this->escapeHtmlAttr($section) ?>"
     tabindex="0"
     <?= $section === $activeSection ? '' : 'hidden' ?>
 ></div>

@@ -7,9 +7,11 @@
  * @var int $valueAnnotationCount
  */
 $escape = $this->plugin('escapeHtml');
-$usageHeaders = '<th>' . $this->translate('Number of item sets using it') . '</th>'
-    . '<th>' . $this->translate('Number of items using it') . '</th>'
-    . '<th>' . $this->translate('Number of media using it') . '</th>';
+$usageHeaders = [
+    $this->translate('Number of item sets using it'),
+    $this->translate('Number of items using it'),
+    $this->translate('Number of media using it'),
+];
 ?>
 <?php foreach ([
     'columbo-properties' => [$this->translate('Properties'), $properties],
@@ -25,7 +27,9 @@ $usageHeaders = '<th>' . $this->translate('Number of item sets using it') . '</t
         <tr>
             <th><?= $this->translate('Term') ?></th>
             <th><?= $this->translate('Label') ?></th>
-            <?= $usageHeaders ?>
+            <?php foreach ($usageHeaders as $usageHeader): ?>
+            <th><?= $this->escapeHtml($usageHeader) ?></th>
+            <?php endforeach; ?>
         </tr>
     </thead>
     <tbody>

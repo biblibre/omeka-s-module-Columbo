@@ -566,9 +566,7 @@ class IndexController extends AbstractActionController
 
         if ($isWindows && extension_loaded('com_dotnet')) {
             $obj = new \COM('scripting.filesystemobject');
-            if (is_object($obj)) {
-                return (int) $obj->getfolder($dir)->size;
-            }
+            return (int) $obj->getfolder($dir)->size;
         }
 
         $totalSize = 0;
@@ -592,6 +590,9 @@ class IndexController extends AbstractActionController
      * listing itself are thrown, so that a failure is not displayed as 0.
      *
      * @see https://flysystem.thephpleague.com/docs/usage/filesystem-api/
+     *
+     * Flysystem is only available when AnyCloud is installed.
+     * @psalm-suppress UndefinedClass, UndefinedDocblockClass
      */
     protected function getBucketSize(\League\Flysystem\Filesystem $filesystem, string $prefix): int
     {
@@ -624,6 +625,6 @@ class IndexController extends AbstractActionController
         for (; $i < 4 && $nBytes > 1000.0; $i++) {
             $nBytes /= 1000.0;
         }
-        return round($nBytes, 1) . ' ' . $this->translate($units[$i]);
+        return sprintf('%s %s', round($nBytes, 1), $this->translate($units[$i]));
     }
 }

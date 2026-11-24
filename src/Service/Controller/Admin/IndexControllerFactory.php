@@ -41,11 +41,10 @@ class IndexControllerFactory implements FactoryInterface
 
         if (class_exists('AnyCloud\File\Store\Flysystem') && $store instanceof \AnyCloud\File\Store\Flysystem) {
             // AnyCloud has no getter for its protected "filesystem" property.
-            $fileSystem = \Closure::bind(
-                fn () => $this->filesystem,
-                $store,
-                \AnyCloud\File\Store\Flysystem::class
-            )();
+            $property = new \ReflectionProperty(\AnyCloud\File\Store\Flysystem::class, 'filesystem');
+            // Required before PHP 8.1.
+            $property->setAccessible(true);
+            $fileSystem = $property->getValue($store);
             $adapter = $services->get('Omeka\Settings')->get('anycloud_adapter');
             $provider = is_array($adapter) && !empty($adapter['adapter']) && $adapter['adapter'] !== 'default'
                 ? $adapter['adapter']
