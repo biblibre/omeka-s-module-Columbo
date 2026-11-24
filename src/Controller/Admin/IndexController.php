@@ -542,13 +542,22 @@ class IndexController extends AbstractActionController
 
         $isWindows = strtoupper(substr(PHP_OS, 0, 3)) === 'WIN';
 
-        if (!$isWindows && function_exists('popen')) {
+        if (!$isWindows && function_exists('proc_open')) {
+            // du is run without a shell: the path is passed as a single
+            // argument, after "--", so it cannot inject commands or options.
+            // It is not user input anyway: the Omeka directory or a directory
+            // of the file store, from a fixed list (see sizeAction()).
             // -H: follow the directory itself when it is a symlink (docker
             // volumes, shared "files" directory…), not the links inside it.
-            $io = popen('/usr/bin/du -sbH ' . escapeshellarg($dir) . ' 2>/dev/null', 'r');
-            if ($io !== false) {
-                $size = intval(fgets($io, 80));
-                pclose($io);
+            $command = ['/usr/bin/du', '-sbH', '--', $dir];
+            $pipes = [];
+            // Accepted exception (no shell, fixed list of paths, see above).
+            // noopengrep: php.lang.security.exec-use
+            $process = proc_open($command, [1 => ['pipe', 'w'], 2 => ['file', '/dev/null', 'w']], $pipes);
+            if (is_resource($process)) {
+                $size = (int) stream_get_contents($pipes[1]);
+                fclose($pipes[1]);
+                proc_close($process);
                 if ($size > 0) {
                     return $size;
                 }
