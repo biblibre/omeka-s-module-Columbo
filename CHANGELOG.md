@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Run du without a shell to compute directory sizes
 - Escape section ids and table headers, cast counts in views
 - Fix Psalm errors
+- Fix PHP 8.4 deprecation: pass the $escape argument to fputcsv()
 
 ## [0.2.0] - 2026-11-24
 

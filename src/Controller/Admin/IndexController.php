@@ -227,8 +227,8 @@ class IndexController extends AbstractActionController
         }
 
         $fp = fopen('php://temp', 'r+');
-        fputcsv($fp, array_keys($export));
-        fputcsv($fp, array_values($export));
+        fputcsv($fp, array_keys($export), ',', '"', '\\');
+        fputcsv($fp, array_values($export), ',', '"', '\\');
         rewind($fp);
         $csv = stream_get_contents($fp);
         fclose($fp);
